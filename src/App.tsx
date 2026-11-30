@@ -1,4 +1,3 @@
-import { useState, useCallback } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -7,7 +6,6 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { useAdmin } from "@/hooks/useAdmin";
 import { SiteContentProvider } from "@/hooks/useSiteContent";
-import SplashScreen from "@/components/SplashScreen";
 import BottomNav from "@/components/BottomNav";
 import Index from "./pages/Index";
 import Donations from "./pages/Donations";
@@ -275,7 +273,6 @@ const AppRoutes = () => {
             </ProtectedRoute>
           }
         />
-        d64a7cebd793ee34fc1f7dd5e8cb4f6c6fd6c0ee
         <Route path="*" element={<NotFound />} />
       </Routes>
       {user && <BottomNav />}
@@ -284,13 +281,6 @@ const AppRoutes = () => {
 };
 
 const App = () => {
-  const [showSplash, setShowSplash] = useState(true);
-  const handleSplashFinish = useCallback(() => setShowSplash(false), []);
-
-  if (showSplash) {
-    return <SplashScreen onFinish={handleSplashFinish} />;
-  }
-
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
